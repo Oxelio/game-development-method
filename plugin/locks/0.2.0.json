@@ -1,0 +1,62 @@
+{
+  "method_sources": {
+    "plugin.json": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "b111352aa8a76fac7c275991a1106a24fa21f7ca",
+      "path": "plugin/plugin.json",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    },
+    "skills/game-development/SKILL.md": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "9242f649942c898c94c4bc8a8deac8ce45c08eeb",
+      "path": "plugin/skills/game-development/SKILL.md",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    },
+    "skills/game-development/references/artifact-contracts.md": {
+      "commit": "cc936d9237c5578e82986b79bfd0ce2ea9049685",
+      "git_blob": "1746060f3a3f58269e29d3bf8cecaae9afff4c86",
+      "path": "design/artifact-contracts.md",
+      "repository": "https://github.com/Oxelio/game-design-method"
+    },
+    "skills/game-development/references/context-and-agent-contracts.md": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "161422491c76d77112602eb211eb346622176bcf",
+      "path": "design/context-and-agent-contracts.md",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    },
+    "skills/game-development/references/game-design-pilot.md": {
+      "commit": "cc936d9237c5578e82986b79bfd0ce2ea9049685",
+      "git_blob": "9cef004670adf826b5bb4e61974f2e06056fda58",
+      "path": "design/pilot-method.md",
+      "repository": "https://github.com/Oxelio/game-design-method"
+    },
+    "skills/game-development/references/pilot-method.md": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "3a7e243c50f2ed091ae8540721ff6991159242cf",
+      "path": "design/pilot-method.md",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    },
+    "skills/game-development/references/production-artifact-contracts.md": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "8325ea5ea44aacfcce3e701b21f926624d6f042e",
+      "path": "design/production-artifact-contracts.md",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    },
+    "skills/game-development/references/project-method-profile.md": {
+      "commit": "a11fd4a5ccaa2628b8a2e7a3c3c6b98db9b6446c",
+      "git_blob": "34d7b4712743ca0f35baaa1c6752bfae100ee780",
+      "path": "design/project-method-profile.md",
+      "repository": "https://github.com/Oxelio/game-development-method"
+    }
+  },
+  "name": "game-development-method",
+  "schema_version": 1,
+  "sem_baseline": {
+    "bundled": false,
+    "commit": "a8f7b6d36f9907fc5f0c125ae62c0b223da7d79e",
+    "note": "Resolve adopted SEM sources through authorized context; no inter-plugin call is assumed.",
+    "repository": "https://github.com/Oxelio/software-engineering-method"
+  },
+  "skill": "game-development",
+  "version": "0.2.0"
+}

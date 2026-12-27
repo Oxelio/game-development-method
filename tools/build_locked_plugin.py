@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build a reproducible skills-only pilot package from an explicit source lock."""
+"""Build the two skills-only pilot packages from explicit source locks."""
 import argparse
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
+
+DESIGN = 'game-design-method'
+DEVELOPMENT = 'game-development-method'
 
 
 def require(condition, message):
@@ -28,29 +31,45 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def expected_sources(name, version, skill):
+    require((name, skill) in {(DESIGN, 'game-design'), (DEVELOPMENT, 'game-development')}, 'Unexpected plugin identity')
+    require(version in {'0.1.1', '0.2.0'}, 'Unsupported pilot release; review inventory before extending')
+    prefix = f'skills/{skill}/'
+    expected = {
+        'plugin.json': (name, 'plugin/plugin.json'),
+        prefix + 'SKILL.md': (name, 'plugin/' + prefix + 'SKILL.md'),
+        prefix + 'references/pilot-method.md': (name, 'design/pilot-method.md'),
+    }
+    if name == DEVELOPMENT:
+        expected[prefix + 'references/game-design-pilot.md'] = (DESIGN, 'design/pilot-method.md')
+    if version == '0.2.0':
+        expected[prefix + 'references/artifact-contracts.md'] = (DESIGN, 'design/artifact-contracts.md')
+        if name == DEVELOPMENT:
+            for filename in ('project-method-profile.md', 'context-and-agent-contracts.md', 'production-artifact-contracts.md'):
+                expected[prefix + 'references/' + filename] = (name, 'design/' + filename)
+    return expected
+
+
 def build(lock_path, sources, output):
     lock = json.loads(lock_path.read_text(encoding='utf-8'))
     require(lock['schema_version'] == 1, 'Unsupported lock schema')
     name, version, skill = (lock[key] for key in ('name', 'version', 'skill'))
-    require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) and len(name) <= 64, 'Invalid name')
-    require(re.fullmatch(r'(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)', version), 'Invalid pilot version')
-    require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', skill), 'Invalid skill name')
+    expected = expected_sources(name, version, skill)
     prefix = f'skills/{skill}/'
-    expected_paths = {'plugin.json', prefix + 'SKILL.md', prefix + 'references/pilot-method.md'}
-    if name == 'game-development-method':
-        expected_paths.add(prefix + 'references/game-design-pilot.md')
     mapping = lock['method_sources']
-    require(set(mapping) == expected_paths, 'Unexpected source inventory')
+    require(set(mapping) == set(expected), 'Unexpected source inventory')
     files = {}
+    revisions = {}
     for dest, source in mapping.items():
         safe_path(dest)
-        repo = source['repository'].removeprefix('https://github.com/Oxelio/')
-        require(repo in {'game-design-method', 'game-development-method'} and
-                source['repository'] == f'https://github.com/Oxelio/{repo}', 'Unknown source repository')
+        repo, path = expected[dest]
+        require(source['repository'] == f'https://github.com/Oxelio/{repo}' and source['path'] == path,
+                f'Unexpected source mapping: {dest}')
         require(re.fullmatch(r'[0-9a-f]{40}', source['commit']), 'Invalid pinned revision')
-        data = (sources / repo / safe_path(source['path'])).read_bytes()
+        require(revisions.setdefault(repo, source['commit']) == source['commit'], f'Mixed source revisions: {repo}')
+        data = (sources / repo / safe_path(path)).read_bytes()
         git_blob = hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
-        require(git_blob == source['git_blob'], f'Source differs from lock: {repo}/{source["path"]}')
+        require(git_blob == source['git_blob'], f'Source differs from lock: {repo}/{path}')
         data.decode('utf-8')
         files[dest] = data
     manifest = json.loads(files['plugin.json'])
@@ -64,9 +83,8 @@ def build(lock_path, sources, output):
     # The current pilots have simple frontmatter with two scalar fields.
     header = files[prefix + 'SKILL.md'].decode().split('---', 2)
     require(len(header) == 3 and not header[0] and re.fullmatch(r'\nname: ' + skill + r'\ndescription: [^\n]+\n', header[1]), 'Invalid skill metadata')
-    for link in re.findall(r'\[[^\]]+\]\((references/[^)]+)\)', header[2]):
-        require(prefix + link in files, f'Missing reference: {link}')
-    # The legacy overlay is derived, not a second editable manifest.
+    links = set(re.findall(r'\[[^\]]+\]\((references/[^)]+)\)', header[2]))
+    require({prefix + link for link in links} == {path for path in expected if path.startswith(prefix + 'references/')}, 'Skill reference inventory mismatch')
     compatibility = {key: manifest[key] for key in ('name', 'version', 'description', 'author', 'repository')}
     compatibility.update(interface=interface, keywords=manifest.get('keywords', []), skills='./skills')
     files['.codex-plugin/plugin.json'] = json_bytes(compatibility)
