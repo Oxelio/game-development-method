@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "game-development-method",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Experimental game development orchestration across design, engineering, content, production, integration and release.",
   "author": {
     "name": "Oxelio"
