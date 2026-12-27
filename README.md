@@ -18,6 +18,8 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Source register](research/source-register.md) — initial primary sources and limitations.
 - [Architecture exploration](design/composition.md) — candidate boundaries and contracts.
 - [Evaluation plan](research/evaluation-plan.md) — scenarios and evidence needed before claiming effectiveness.
+- [Software Engineering Method baseline audit](research/sem-baseline-audit.md) — existing semantics, integration gaps and packaging findings.
+- [Initial research synthesis](research/initial-synthesis.md) — testable hypotheses and evidence gaps.
 
 ## Governance
 
