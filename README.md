@@ -1,0 +1,26 @@
+# Game Development Method
+
+**Status: Research / Exploration — proposed, not normative.**
+
+An evidence-informed, adaptable method for developing games from concept through release and post-release. The goal is to improve learning, player experience, production feasibility and software quality without imposing a universal studio pipeline.
+
+## Scope and composition
+
+- Game Development Method (this repository): product direction, production, multidisciplinary integration, quality, risk and release decisions.
+- [Game Design Method](https://github.com/Oxelio/game-design-method): game direction, player experience, rules, systems and experiential discovery/validation.
+- [Software Engineering Method](https://github.com/Oxelio/software-engineering-method): software work governance, engineering preparation, implementation, review and validation.
+
+The boundaries are hypotheses until the existing method and real use cases have been audited. A common Method Core is an option, not a commitment. The methods must be usable by humans without an AI plugin; plugins are separately versioned adapters.
+
+## Start here
+
+- [Research plan](research/research-plan.md) — questions, evidence protocol and work packages.
+- [Source register](research/source-register.md) — initial primary sources and limitations.
+- [Architecture exploration](design/composition.md) — candidate boundaries and contracts.
+- [Evaluation plan](research/evaluation-plan.md) — scenarios and evidence needed before claiming effectiveness.
+
+## Governance
+
+Do not treat research, proposed workflows or simulated tests as approved method rules. Record evidence and counterexamples, preserve the original source URLs and separate observation from inference. A human accepts normative changes. Do not copy project-specific lore or confidential data into these public repositories. No license has been selected yet.
+
+Initial work began 2026-12-27. No validated method release exists.
