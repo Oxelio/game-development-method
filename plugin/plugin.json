@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "game-development-method",
+  "version": "0.1.0",
+  "description": "Experimental game development orchestration across design, engineering, content, production, integration and release.",
+  "author": {
+    "name": "Oxelio"
+  },
+  "repository": "https://github.com/Oxelio/game-development-method",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Game Development Method",
+        "shortDescription": "Coordinate game development",
+        "longDescription": "A private experimental assistant for game production, player experience, cross-disciplinary work, milestones and release readiness. Composes versioned design and engineering guidance without replacing project authority.",
+        "developerName": "Oxelio",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Classify my game development work and identify the next useful activity.",
+          "Review a playable milestone and its risks.",
+          "Coordinate a design-to-engineering handoff."
+        ]
+      }
+    }
+  }
+}
