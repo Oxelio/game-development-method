@@ -25,8 +25,8 @@ Reference: work identity; target source and revision; applicable authority/appro
 A primary design question may lead to a disposable software spike or paper prototype. Authorize the experiment and bound its cost, data handling and risk. Software Research / Discovery uses the existing SEM route. If prototype code is retained for production, establish explicit production scope, authority, architecture and evidence; prototype success alone cannot promote it.
 
 ## Feedback routing
-- Implementation differs from approved behavior: engineering defect/correction.
-- Implementation matches behavior but experience disappoints: design discovery/behavior change; human functional approval before the new behavior is authorized.
+- Implementation differs from approved behavior or an applicable quality requirement: correction with the relevant engineering or content owner.
+- Implementation matches behavior and applicable quality requirements but experience disappoints: design discovery/behavior change; human functional approval before the new behavior is authorized. A desirable rule-violating exploit can motivate a separate design proposal while the existing rule remains authoritative.
 - Required behavior is infeasible within constraints: joint product/design/engineering decision; revise the relevant owner.
 - Asset/content quality issue: content owner; escalate if functional or technical change becomes necessary.
 - Cost or schedule exceeds investment: production authority can stop, cut or defer; it cannot covertly change approved rules.
@@ -34,6 +34,10 @@ A primary design question may lead to a disposable software spike or paper proto
 
 ## What is deliberately not prescribed
 A shared method-core dependency; fixed product phase sequence; document counts; universal role titles; duplicated approval gates; a plugin-specific runtime protocol. A paper game must be able to apply game design without importing software engineering requirements.
+
+## Proposed detailed contracts
+
+See [project method profile](project-method-profile.md), [production artifact and transition contracts](production-artifact-contracts.md), and [Game Design artifact contracts](https://github.com/Oxelio/game-design-method/blob/f5b6310b54a5a6e86497c9029e204020a5e2731e/design/artifact-contracts.md). These are candidate extensions beyond the deployed 0.1.1 pilot, not automatic changes to adopted project policy.
 
 ## Open test
 See [synthetic walkthroughs](../experiments/composition-walkthroughs.md) for initial attempts to find contradictions. These examples do not establish effectiveness.

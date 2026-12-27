@@ -24,6 +24,9 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Candidate authority and work contract](design/authority-and-work-contract.md) — boundaries, discovery, handoffs and feedback routing.
 - [Production and integrated milestones](design/production-and-milestones.md) — candidate operating model and quality dimensions.
 - [Composition walkthroughs](experiments/composition-walkthroughs.md) — synthetic comparison across seven scenarios.
+- [Composed project profile](design/project-method-profile.md) — proposed method bindings, activity context and adoption conditions.
+- [Production artifact and transition contracts](design/production-artifact-contracts.md) — proposed decision boundaries, ownership and milestone evidence.
+- [Composed delivery example](examples/composed-delivery.md) — synthetic end-to-end handoff and counterexamples.
 - [Pilot operating model](design/pilot-method.md) — current experimental workflow contract (0.1.1).
 - [Pilot plugin distribution](docs/pilot-plugin-release.md) — historical private 0.1.0 releases and verification limits.
 - [Pilot plugin distribution 0.1.1](docs/pilot-plugin-release-0.1.1.md) — current deployments, source locks and deterministic build receipts.
