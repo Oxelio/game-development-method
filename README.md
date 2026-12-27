@@ -24,9 +24,12 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Candidate authority and work contract](design/authority-and-work-contract.md) — boundaries, discovery, handoffs and feedback routing.
 - [Production and integrated milestones](design/production-and-milestones.md) — candidate operating model and quality dimensions.
 - [Composition walkthroughs](experiments/composition-walkthroughs.md) — synthetic comparison across seven scenarios.
+- [Pilot operating model](design/pilot-method.md) — first usable experimental workflow contract.
+- [Pilot plugin distribution](docs/pilot-plugin-release.md) — reconstructible private 0.1.0 releases and verification limits.
+- [Plugin evaluation protocol](experiments/plugin-evaluation-protocol.md) — behavior test prompts and field experiment design.
 
 ## Governance
 
 Do not treat research, proposed workflows or simulated tests as approved method rules. Record evidence and counterexamples, preserve the original source URLs and separate observation from inference. A human accepts normative changes. Do not copy project-specific lore or confidential data into these public repositories. No license has been selected yet.
 
-Initial work began 2026-12-27. No validated method release exists.
+Initial work began 2026-12-27. Experimental 0.1.0 pilots exist; no validated method release exists.
