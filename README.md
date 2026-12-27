@@ -20,6 +20,10 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Evaluation plan](research/evaluation-plan.md) — scenarios and evidence needed before claiming effectiveness.
 - [Software Engineering Method baseline audit](research/sem-baseline-audit.md) — existing semantics, integration gaps and packaging findings.
 - [Initial research synthesis](research/initial-synthesis.md) — testable hypotheses and evidence gaps.
+- [Risk and player-experience synthesis](research/risk-and-experience-synthesis.md) — failure cases, production risks and player research.
+- [Candidate authority and work contract](design/authority-and-work-contract.md) — boundaries, discovery, handoffs and feedback routing.
+- [Production and integrated milestones](design/production-and-milestones.md) — candidate operating model and quality dimensions.
+- [Composition walkthroughs](experiments/composition-walkthroughs.md) — synthetic comparison across seven scenarios.
 
 ## Governance
 
