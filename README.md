@@ -27,6 +27,7 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Pilot operating model](design/pilot-method.md) — first usable experimental workflow contract.
 - [Pilot plugin distribution](docs/pilot-plugin-release.md) — reconstructible private 0.1.0 releases and verification limits.
 - [Plugin evaluation protocol](experiments/plugin-evaluation-protocol.md) — behavior test prompts and field experiment design.
+- [Assisted scenario review 0.1.0](experiments/assisted-scenario-review-0.1.0.md) — rubric-visible review and seven additional adverse variants.
 
 ## Governance
 
