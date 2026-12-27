@@ -10,7 +10,7 @@ An evidence-informed, adaptable method for developing games from concept through
 - [Game Design Method](https://github.com/Oxelio/game-design-method): game direction, player experience, rules, systems and experiential discovery/validation.
 - [Software Engineering Method](https://github.com/Oxelio/software-engineering-method): software work governance, engineering preparation, implementation, review and validation.
 
-The boundaries are hypotheses until the existing method and real use cases have been audited. A common Method Core is an option, not a commitment. The methods must be usable by humans without an AI plugin; plugins are separately versioned adapters.
+The boundaries are hypotheses until the existing method and real use cases have been audited. A common Method Core is an option, not a commitment. The methods must be usable by humans without an AI plugin; plugins are separately versioned adapters. Each active method repository owns its editable plugin inputs; see [distribution ownership](decisions/distribution-ownership.md).
 
 ## Start here
 
