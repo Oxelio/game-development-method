@@ -22,7 +22,7 @@ git -C game-development-method archive 4db53ae28691b8bc75fc6185a4c67a7a65e54e49 
 python game-development-method/tools/build_pilot_plugins.py --sources snapshots --output dist
 ```
 
-The Python builder has no external runtime dependencies. The release-specific lock rejects changed source blobs. The two clean source snapshots were reconstructed locally from source text, with all six Git blob IDs verified against GitHub; cloning from the execution environment was unavailable. The exact local builder blob was checked against GitHub after saving. Two successive package builds were byte-identical in the local environment. A separate local parse checked manifest JSON and skill YAML and the final ZIP inventory.
+The Python builder has no external runtime dependencies. The release-specific lock rejects changed source blobs. The two clean source snapshots were reconstructed locally from source text, with all six Git blob IDs verified against GitHub; cloning from the execution environment was unavailable. The exact local builder blob was checked against GitHub after saving. Two successive package builds were byte-identical in the local environment. A separate local parse checked manifest JSON and skill YAML and the final ZIP inventory. Additional local checks passed: the Game Design package rebuilt independently without Game Development source files; a modified method blob was rejected before a package was written; every payload digest in each upload ZIP matched its provenance.
 
 ## Distribution receipts
 
