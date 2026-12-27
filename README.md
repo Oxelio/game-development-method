@@ -14,6 +14,8 @@ The boundaries are hypotheses until the existing method and real use cases have 
 
 ## Start here
 
+**Current experimental release: 0.2.0.** Start with the operating model, then load the relevant project profile, context/agent or production contract. Research notes and earlier proposals supply rationale, not competing released rules.
+
 - [Research plan](research/research-plan.md) — questions, evidence protocol and work packages.
 - [Source register](research/source-register.md) — initial primary sources and limitations.
 - [Architecture exploration](design/composition.md) — candidate boundaries and contracts.
@@ -29,9 +31,10 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Composed delivery example](examples/composed-delivery.md) — synthetic end-to-end handoff and counterexamples.
 - [Context and agent contracts](design/context-and-agent-contracts.md) — proposed activity-scoped context resolution, role authority and handoff.
 - [Context resolution fixtures](experiments/context-resolution-fixtures.md) — 18 candidate test cases, not independent runtime results.
-- [Pilot operating model](design/pilot-method.md) — current experimental workflow contract (0.1.1).
+- [Pilot operating model](design/pilot-method.md) — current experimental workflow contract (0.2.0).
 - [Pilot plugin distribution](docs/pilot-plugin-release.md) — historical private 0.1.0 releases and verification limits.
-- [Pilot plugin distribution 0.1.1](docs/pilot-plugin-release-0.1.1.md) — current deployments, source locks and deterministic build receipts.
+- [Pilot plugin distribution 0.1.1](docs/pilot-plugin-release-0.1.1.md) — historical deployments, source locks and deterministic build receipts.
+- [Pilot plugin distribution 0.2.0](docs/pilot-plugin-release-0.2.0.md) — current deployments, source locks, loading strategy and verification.
 - [Plugin evaluation protocol](experiments/plugin-evaluation-protocol.md) — behavior test prompts and field experiment design.
 - [Assisted scenario review 0.1.0](experiments/assisted-scenario-review-0.1.0.md) — rubric-visible review and seven additional adverse variants.
 - [Revision review 0.1.1](experiments/revision-review-0.1.1.md) — targeted corrections and regression fixtures.
@@ -40,4 +43,4 @@ The boundaries are hypotheses until the existing method and real use cases have 
 
 Do not treat research, proposed workflows or simulated tests as approved method rules. Record evidence and counterexamples, preserve the original source URLs and separate observation from inference. A human accepts normative changes. Do not copy project-specific lore or confidential data into these public repositories. No license has been selected yet.
 
-Initial work began 2026-12-27. Experimental 0.1.1 pilots are deployed privately; 0.1.0 remains a historical comparison baseline. No validated method release exists.
+Initial work began 2026-12-27. Experimental 0.2.0 pilots are deployed privately; 0.1.0 and 0.1.1 remain historical comparison baselines. No validated method release exists.
