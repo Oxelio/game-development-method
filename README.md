@@ -27,6 +27,8 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Composed project profile](design/project-method-profile.md) — proposed method bindings, activity context and adoption conditions.
 - [Production artifact and transition contracts](design/production-artifact-contracts.md) — proposed decision boundaries, ownership and milestone evidence.
 - [Composed delivery example](examples/composed-delivery.md) — synthetic end-to-end handoff and counterexamples.
+- [Context and agent contracts](design/context-and-agent-contracts.md) — proposed activity-scoped context resolution, role authority and handoff.
+- [Context resolution fixtures](experiments/context-resolution-fixtures.md) — 18 candidate test cases, not independent runtime results.
 - [Pilot operating model](design/pilot-method.md) — current experimental workflow contract (0.1.1).
 - [Pilot plugin distribution](docs/pilot-plugin-release.md) — historical private 0.1.0 releases and verification limits.
 - [Pilot plugin distribution 0.1.1](docs/pilot-plugin-release-0.1.1.md) — current deployments, source locks and deterministic build receipts.
