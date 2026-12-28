@@ -36,7 +36,7 @@ This checks original archive receipts, reconstructs the exact source locks and b
 
 [Verify historical pilot distributions](../.github/workflows/verify-pilots.yml) runs the unit suite and Git-source verification on Linux and Windows for pushes and pull requests to main, and manual dispatch. The workflow pins action revisions and the Game Design history checkout, uses read-only repository permissions, and uploads verified ZIPs as temporary Actions artifacts (30 days). Independent comparison against the same historical receipts on both platforms is required. No publishing or plugin-account updates are performed by CI.
 
-The first run was observed in progress: [run 52195033494](https://github.com/Oxelio/game-development-method/actions/runs/52195033494). Consult its actual conclusion; this document does not record an unobserved pass.
+The first [CI run 52195033494](https://github.com/Oxelio/game-development-method/actions/runs/52195033494) completed successfully on both Linux and Windows on 2026-12-28. All unit-test, Git-source reconstruction and artifact-upload steps succeeded. Unlike the local offline check, this run reconstructed the four archives directly from the pinned Git objects and verified the historical receipts on each platform.
 
 Actions artifacts are not durable GitHub Release assets. For long-term storage, attach the verified ZIP corresponding to each method and version to that method's own reviewed release, after checking the recorded SHA-256. Do not copy account-specific metadata or private project artifacts into the release. No automatic release publication is authorized by this verification workflow. The 0.1.0 release uses its preserved release-specific builder and is outside this verifier.
 
