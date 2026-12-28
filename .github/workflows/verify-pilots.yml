@@ -1,0 +1,47 @@
+name: Verify historical pilot distributions
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: game-development-method
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Oxelio/game-design-method
+          ref: 7f3a18449edc2e0352e41df13badf3f150f154f6
+          path: game-design-method
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run isolated packaging regressions
+        run: python -m unittest discover -s game-development-method/tests -v
+      - name: Rebuild reviewed releases from Git objects
+        run: python game-development-method/tools/verify_pilot_releases.py --repos . --output verified
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-pilot-packages-${{ matrix.os }}
+          path: verified/*.zip
+          if-no-files-found: error
+          retention-days: 30
