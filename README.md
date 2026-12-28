@@ -35,6 +35,7 @@ The boundaries are hypotheses until the existing method and real use cases have 
 - [Pilot plugin distribution](docs/pilot-plugin-release.md) — historical private 0.1.0 releases and verification limits.
 - [Pilot plugin distribution 0.1.1](docs/pilot-plugin-release-0.1.1.md) — historical deployments, source locks and deterministic build receipts.
 - [Pilot plugin distribution 0.2.0](docs/pilot-plugin-release-0.2.0.md) — current deployments, source locks, loading strategy and verification.
+- [Package verification](docs/package-verification.md) — persistent regression tests, historical reproduction and CI.
 - [Plugin evaluation protocol](experiments/plugin-evaluation-protocol.md) — behavior test prompts and field experiment design.
 - [Assisted scenario review 0.1.0](experiments/assisted-scenario-review-0.1.0.md) — rubric-visible review and seven additional adverse variants.
 - [Revision review 0.1.1](experiments/revision-review-0.1.1.md) — targeted corrections and regression fixtures.
